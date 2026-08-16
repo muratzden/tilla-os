@@ -17,6 +17,13 @@ import { FoundationTab } from "./components/foundation-tab";
 import { ManifestoTab } from "./components/manifesto-tab";
 import { OutputTab } from "./components/output-tab";
 
+import { BrandStatus } from "./components/brand-status";
+import { BrandCriticalGap } from "./components/brand-critical-gap";
+import { NextBestAction } from "./components/next-best-action";
+import { BrandJourney } from "./components/brand-journey";
+import { EvidenceDetails } from "./components/evidence-details";
+import { AdvancedDecisionDetails } from "./components/advanced-decision-details";
+
 import { IntelligenceMarketplacePanel } from "./components/intelligence-marketplace-panel";
 
 import { ActiveModuleShell } from "./components/active-module-shell";
@@ -428,7 +435,57 @@ export default function DashboardPage() {
           {activeTab === "mission" && (
             <>
               {missionControl ? (
-                <MissionControlV2 missionControl={missionControl} />
+                <div className="space-y-6">
+                  <BrandStatus
+                    missionControl={missionControl}
+                    lifecycleStage={brandOSState?.lifecycleStage ?? "idea"}
+                    readinessSections={brandReadiness.sections}
+                    uiLanguage={uiLanguage}
+                  />
+
+                  <BrandCriticalGap
+                    missionControl={missionControl}
+                    uiLanguage={uiLanguage}
+                  />
+
+                  <NextBestAction
+                    missionControl={missionControl}
+                    uiLanguage={uiLanguage}
+                  />
+
+                  <BrandJourney
+                    hasConstitution={Boolean(brandOSState?.kernel?.constitution)}
+                    hasFounderData={Boolean(brandSetup)}
+                    lifecycleStage={brandOSState?.lifecycleStage ?? "idea"}
+                    uiLanguage={uiLanguage}
+                  />
+
+                  <EvidenceDetails
+                    kernel={kernelOutput}
+                    missionControl={missionControl}
+                    uiLanguage={uiLanguage}
+                  />
+
+                  <div>
+                    <div className="mb-3 mt-8 flex items-center gap-3">
+                      <span className="text-xs font-semibold uppercase tracking-[0.28em] text-zinc-500">
+                        {uiLanguage === "tr"
+                          ? "İleri Seviye"
+                          : "Advanced"}
+                      </span>
+                      <span className="h-px flex-1 bg-white/10" />
+                    </div>
+
+                    <MissionControlV2 missionControl={missionControl} />
+                  </div>
+
+                  <AdvancedDecisionDetails
+                    kernel={kernelOutput}
+                    missionControl={missionControl}
+                    brandReadiness={brandReadiness}
+                    uiLanguage={uiLanguage}
+                  />
+                </div>
               ) : (
                 <section className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 text-sm text-zinc-500">
                   Loading Mission Control...
